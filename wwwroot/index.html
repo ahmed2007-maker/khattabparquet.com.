@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شركة باركيه خطاب الأصلي | Khattab Parquet</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="brand" onclick="scrollToTop()">
+            <svg viewBox="0 0 60 60" width="44" height="44">
+                <rect x="4" y="20" width="52" height="32" rx="5" fill="#947655" />
+                <path d="M4 28 H56 M4 36 H56 M4 44 H56" stroke="#F7F4EF" stroke-width="2" />
+                <path d="M18 20 V52 M38 20 V52" stroke="#F7F4EF" stroke-width="2" />
+                <path d="M30 5 L47 20 H13 Z" fill="#39332D" />
+                <text x="30" y="16" text-anchor="middle" font-size="9" font-weight="bold" fill="#F7F4EF" font-family="Arial">KH</text>
+            </svg>
+            <div class="brand-text">
+                <span class="brand-en">KHATTAB PARQUET</span>
+                <small>شركة باركيه خطاب الأصلي</small>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <span onclick="scrollToId('menu-section')">الكتالوج</span>
+            <span onclick="scrollToId('visualizer-section')">جرب في غرفتك</span>
+            <span onclick="scrollToId('matcher-section')">ساعدني أختار</span>
+            <span onclick="scrollToId('compare-section')">مقارنة الخامات</span>
+            <span onclick="scrollToId('branches')">العنوان</span>
+            <span onclick="scrollToId('social-section')">تواصل</span>
+        </div>
+    </nav>
+
+    <div id="main-page">
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>شركة باركيه خطاب الأصلي<br /><span>KHATTAB PARQUET</span></h1>
+                <p>تشكيلة باركيه بكل الأنواع — هيرنجبون، شيفرون، مربعات وموساييك، بوردات وتفريز، نقشات وألواح فنية، ألواح عادية، وألوان ودهانات. صور من تشكيلتنا الحقيقية.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToId('menu-section')">تصفح الكتالوج ↓</button>
+                    <button class="btn-outline" onclick="callPhone()">📞 اتصل بينا</button>
+                    <button class="btn-outline" onclick="openWhatsApp()">💬 واتساب</button>
+                    <button class="btn-outline" onclick="shareSite()">🔗 شارك الموقع</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- من أعمالنا -->
+        <div class="section" id="works-section">
+            <h2 class="section-title">من أعمالنا</h2>
+
+            <div class="works-video-wrap" id="works-video-wrap" style="display:none;">
+                <video id="works-video" controls playsinline preload="metadata" poster="videos/work-poster.jpg">
+                    <source id="works-video-src" src="" type="video/mp4" />
+                </video>
+            </div>
+        </div>
+
+        <!-- شريط أدوات سريع -->
+        <div class="quick-bar">
+            <button onclick="scrollToId('menu-section')">🛒 الكتالوج</button>
+            <button onclick="scrollToId('visualizer-section')">🎨 جرب الشكل</button>
+            <button onclick="scrollToId('matcher-section')">🛠️ ساعدني أختار</button>
+            <button onclick="scrollToId('compare-section')">⚖️ مقارنة</button>
+            <button onclick="window.print()">🖨️ طباعة</button>
+            <button onclick="shareSite()">🔗 مشاركة</button>
+        </div>
+
+        <!-- الكتالوج -->
+        <div class="section" id="menu-section">
+            <h2 class="section-title">كتالوج المنتجات</h2>
+            <p class="section-sub">ابحث بالكود أو التصنيف أو اللون، واضغط على أي صورة لتكبيرها. للاستفسار عن الأسعار تواصل معنا.</p>
+
+            <div class="filter-bar">
+                <input type="text" id="search-code" placeholder="🔍 ابحث بالكود أو الاسم أو الخامة..." oninput="renderMenu()" />
+                <div class="tabs" id="category-tabs"></div>
+            </div>
+
+            <div class="grid-4" id="products-grid" style="margin-top:24px;"></div>
+        </div>
+
+        <!-- محاكي الغرفة -->
+        <div class="section" id="visualizer-section" style="background:#fff;">
+            <h2 class="section-title">🎨 جرب الباركيه في غرفتك</h2>
+            <p class="section-sub">اختار النوع وصورة الباركيه، وشوفه على أرضية الغرفة. وبدّل الغرفة بضغطة.</p>
+            <div class="visualizer">
+                <div class="visualizer-preview">
+                    <img id="room-preview" src="images/rooms/room-1.jpg" alt="Room" onerror="this.style.display='none'; this.parentElement.classList.add('room-missing')" />
+                    <div class="floor-overlay" id="floor-overlay"></div>
+                    <div class="room-tabs" id="room-tabs"></div>
+                </div>
+                <div class="visualizer-controls">
+                    <label for="visualizer-type">النوع</label>
+                    <select id="visualizer-type" onchange="onVisualizerTypeChange()"></select>
+                    <div class="viz-current" id="viz-current"></div>
+                    <div class="viz-thumbs" id="viz-thumbs"></div>
+                    <button class="btn-primary" onclick="inquireVisualizer()">استفسر عن الاختيار ده 💬</button>
+                    <p class="note">💡 محاكاة تقريبية للشكل. للمشاهدة الحقيقية زورنا في المعادي الجديدة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- مساعد الاختيار -->
+        <div class="section" id="matcher-section">
+            <h2 class="section-title">🛠️ ساعدني أختار النوع المناسب</h2>
+            <p class="section-sub">جاوب على سؤالين ونرشحلك أنسب نوع وأكواد.</p>
+            <div class="matcher">
+                <div class="matcher-step">
+                    <label>1) المكان اللي هتركب فيه؟</label>
+                    <select id="m-place">
+                        <option value="room">غرفة نوم / معيشة / صالة</option>
+                        <option value="kitchen">مطبخ أو حمام</option>
+                        <option value="outdoor">حديقة أو مدخل خارجي</option>
+                        <option value="office">مكتب أو محل</option>
+                        <option value="wall">حوائط وديكور جداري</option>
+                    </select>
+                </div>
+                <div class="matcher-step">
+                    <label>2) المظهر المفضل؟</label>
+                    <select id="m-look">
+                        <option value="natural">خشب طبيعي دافئ</option>
+                        <option value="modern">رمادي / مودرن</option>
+                        <option value="pattern">شيفرون أو أشكال مميزة</option>
+                        <option value="light">ألوان فاتحة</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="runMatcher()">رشحلي الآن</button>
+                <div id="matcher-result" class="matcher-result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- دليل الأنواع -->
+        <div class="section" id="about-section" style="background:#fff;">
+            <h2 class="section-title">دليلك لأنواع الأرضيات</h2>
+            <div class="info-grid">
+                <div class="info-card"><h3>هيرنجبون</h3><p>تعشيق على شكل عظم السمكة، من أفخم الأشكال وأكثرها طلباً للصالات والمداخل.</p></div>
+                <div class="info-card"><h3>شيفرون</h3><p>تعشيق سهمي مستقيم، شكل هندسي حديث وواضح، مميز في المداخل والصالات الواسعة.</p></div>
+                <div class="info-card"><h3>مربعات وموساييك</h3><p>مربعات ومكعبات باركيه، شكل كلاسيك دافي ومناسب للمكاتب والمحلات والمداخل.</p></div>
+                <div class="info-card"><h3>بوردات وتفريز</h3><p>إطار وتفريز بيتعمل حول الأرضية، بيدي شكل نهائي مرتب وبيتنفذ مع أي نوع.</p></div>
+                <div class="info-card"><h3>نقشات وألواح فنية</h3><p>رسومات ونقشات على الخشب، للصالات الاستقبال والمحلات اللي عايزة شكل مميز.</p></div>
+                <div class="info-card"><h3>ألواح عادية</h3><p>شرائح وألواح مستقيمة، أوفر وأسهل في التركيب ومناسبة لكل المساحات.</p></div>
+                <div class="info-card"><h3>ألوان ودهانات</h3><p>درجات غامقة ومدهونة، للمكاتب والمحلات والديكورات الحديثة.</p></div>
+            </div>
+        </div>
+
+        <!-- جدول المقارنة بدون أسعار -->
+        <div class="section" id="compare-section">
+            <h2 class="section-title">مقارنة الخامات والاستخدامات</h2>
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr><th>النوع</th><th>الشكل</th><th>الأنسب لمين؟</th><th>ملاحظة</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><b>هيرنجبون</b></td><td>تعشيق عظم السمكة</td><td>الصالات والمعيشة والمداخل</td><td>تركيب متخصص</td></tr>
+                        <tr><td><b>شيفرون</b></td><td>تعشيق سهمي مستقيم</td><td>المداخل والصالات الواسعة</td><td>تركيب متخصص</td></tr>
+                        <tr><td><b>مربعات وموساييك</b></td><td>مربعات ومكعبات</td><td>المكاتب والمحلات والمداخل</td><td>شكل كلاسيك</td></tr>
+                        <tr><td><b>بوردات وتفريز</b></td><td>إطار حول الأرضية</td><td>أي مساحة عايزة إطار</td><td>بيتنفذ مع أي نوع</td></tr>
+                        <tr><td><b>نقشات وألواح فنية</b></td><td>رسومات ونقشات</td><td>صالات الاستقبال والمحلات</td><td>حسب التصميم</td></tr>
+                        <tr><td><b>ألواح عادية</b></td><td>شرائح مستقيمة</td><td>كل الأماكن</td><td>أوفر وأسهل تركيب</td></tr>
+                        <tr><td><b>ألوان ودهانات</b></td><td>درجات غامقة ومدهونة</td><td>المكاتب والمحلات</td><td>حسب الطلب</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ليه إحنا -->
+        <div class="section" style="background:#fff;">
+            <h2 class="section-title">ليه تختار باركيه خطاب الأصلي؟</h2>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">🛡️</div><h3>ضمان حتى 10 سنوات</h3><p>كل الأنواع بضمان حقيقي ضد عيوب الصناعة.</p></div>
+                <div class="feature-card"><div class="feature-icon">🚚</div><h3>توريد وتركيب سريع</h3><p>فريق متخصص يخلص التركيب في وقت قياسي.</p></div>
+                <div class="feature-card"><div class="feature-icon">🌍</div><h3>خامات مستوردة</h3><p>خامات أصلية من تركيا وسويسرا والصين بأعلى جودة.</p></div>
+                <div class="feature-card"><div class="feature-icon">🎨</div><h3>تشكيلة واسعة</h3><p>أكواد وألوان وتصاميم تناسب كل الأذواق.</p></div>
+            </div>
+        </div>
+
+        <!-- خطوات الشغل -->
+        <div class="section">
+            <h2 class="section-title">خطوات الشغل معانا</h2>
+            <div class="steps-grid">
+                <div class="step-card"><div class="step-number">1</div><h3>معاينة وقياس</h3><p>بنجيلك المكان ناخد المقاسات بدقة.</p></div>
+                <div class="step-card"><div class="step-number">2</div><h3>اختيار الكود</h3><p>تشوف العينات وتختار الأنسب ليك.</p></div>
+                <div class="step-card"><div class="step-number">3</div><h3>التركيب</h3><p>فريقنا يركب بدقة ونظافة تامة.</p></div>
+                <div class="step-card"><div class="step-number">4</div><h3>التسليم والضمان</h3><p>نسلمك المكان جاهز مع شهادة الضمان.</p></div>
+            </div>
+        </div>
+
+        <!-- تواصل سريع -->
+        <div class="two-col">
+            <div class="contact-box">
+                <h3>عايز استفسار أو عرض سعر؟</h3>
+                <p>كلمنا على التليفون أو واتساب وهنرد عليك فوراً بكل التفاصيل والأسعار.</p>
+                <p style="margin-top:10px;"><b>📞 التليفون:</b> <span dir="ltr">01006981090</span></p>
+                <p><b>💬 واتساب:</b> <span dir="ltr">01006981090</span></p>
+                <p><b>👤 مسؤول:</b> مصطفى خطاب</p>
+                <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+                    <button class="btn-primary" onclick="callPhone()">اتصل بينا</button>
+                    <button class="btn-primary" onclick="openWhatsApp()">واتساب</button>
+                </div>
+            </div>
+
+            <div class="contact-box alt">
+                <h3>عايز تزورنا؟</h3>
+                <p>تشرفنا في فرعنا بالمعادي الجديدة لمشاهدة العينات على الطبيعة.</p>
+                <p style="margin-top:10px;"><b>📍 العنوان:</b> 45 ش النصر، ميدان الجزائر، المعادي الجديدة</p>
+                <p><b>🕒 مواعيد العمل:</b> يومياً من 10 صباحاً حتى 10 مساءً</p>
+                <button class="btn-primary" style="margin-top:14px;" onclick="openLocation()">افتح اللوكيشن 🗺️</button>
+            </div>
+        </div>
+
+        <!-- العنوان على الخريطة (تم استبدال صورة الأتوبيس بخريطة جوجل الحقيقية) -->
+        <div class="section" id="branches" style="background:#fff;">
+            <h2 class="section-title">العنوان على الخريطة</h2>
+            <div class="branch-grid">
+                <div class="branch-card">
+                    <h3>فرع المعادي الجديدة – القاهرة</h3>
+                    <p>📍 45 ش النصر، ميدان الجزائر، المعادي الجديدة</p>
+                    <p>🕒 يومياً من 10 صباحاً حتى 10 مساءً</p>
+
+                    <!-- خريطة جوجل حقيقية قابلة للتكبير وفتح اللوكيشن -->
+                    <div class="map-box" onclick="openLocation()" title="اضغط لتكبير الخريطة وفتح اللوكيشن">
+                        <iframe src="https://www.google.com/maps?q=29.97424876611351,31.27579227089882&z=17&output=embed"
+                                width="100%"
+                                height="280"
+                                style="border:0; pointer-events:none;"
+                                loading="lazy"
+                                allowfullscreen
+                                referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="map-overlay">📍 اضغط لتكبير الخريطة وفتح اللوكيشن على خرائط جوجل</div>
+                    </div>
+
+                    <button class="btn-primary" style="margin-top:14px;width:100%;" onclick="openLocation()">
+                        افتح اللوكيشن على خرائط جوجل 🗺️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- السوشيال (الفيسبوك فاضي جاهز) -->
+        <div class="section" id="social-section">
+            <h2 class="section-title">تابعنا وتواصل معانا</h2>
+            <div class="social-grid">
+                <!-- الفيسبوك فاضي لحد ما تبعت اللينك الجديد -->
+                <a class="social-card" href="#" target="_blank" onclick="return false;">
+                    <div class="social-icon fb">f</div>
+                    <h3>فيسبوك</h3>
+                    <p>سيتم إضافة الرابط قريباً</p>
+                </a>
+                <a class="social-card" href="https://wa.me/201006981090" target="_blank">
+                    <div class="social-icon wa">💬</div>
+                    <h3>واتساب</h3>
+                    <p dir="ltr">01006981090</p>
+                </a>
+                <a class="social-card" href="tel:01006981090">
+                    <div class="social-icon ph">📞</div>
+                    <h3>اتصال مباشر</h3>
+                    <p dir="ltr">01006981090</p>
+                </a>
+                <div class="social-card" onclick="openLocation()">
+                    <div class="social-icon loc">📍</div>
+                    <h3>العنوان</h3>
+                    <p>45 ش النصر، ميدان الجزائر، المعادي الجديدة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الأسئلة الشائعة -->
+        <div class="section" id="faq-section" style="background:#fff;">
+            <h2 class="section-title">أسئلة شائعة</h2>
+            <div class="faq-list" id="faq-list"></div>
+        </div>
+
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        © <span id="year"></span> شركة باركيه خطاب الأصلي — المعادي الجديدة، القاهرة — جميع الحقوق محفوظة.
+    </footer>
+
+    <!-- أزرار عائمة -->
+    <div class="side-buttons">
+        <button class="side-btn top" onclick="scrollToTop()" title="أعلى الصفحة">↑</button>
+        <button class="side-btn call" onclick="callPhone()" title="اتصال مباشر">📞</button>
+        <button class="side-btn wa" onclick="openWhatsApp()" title="واتساب">💬</button>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lb-close" onclick="closeLightbox(event)">×</button>
+        <button class="lb-prev" onclick="prevImage(event)">‹</button>
+        <button class="lb-next" onclick="nextImage(event)">›</button>
+        <div class="lb-content" onclick="event.stopPropagation()">
+            <img id="lb-img" src="" alt="" />
+            <div class="lb-info">
+                <h3 id="lb-title"></h3>
+                <p id="lb-desc"></p>
+                <div class="lb-actions">
+                    <button class="btn-primary" onclick="inquiryCurrent()">استفسر عن المنتج 💬</button>
+                    <button class="btn-outline-dark" onclick="toggleCompareCurrent()">أضف للمقارنة ⚖️</button>
+                    <button class="btn-outline-dark" onclick="copyCurrentCode()">نسخ الكود 📋</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط المقارنة -->
+    <div class="compare-bar" id="compare-bar" style="display:none;">
+        <span id="compare-count">0</span> منتجات في المقارنة
+        <button onclick="openCompareModal()">عرض المقارنة</button>
+        <button onclick="clearCompare()">مسح</button>
+    </div>
+
+    <!-- نافذة المقارنة -->
+    <div class="modal" id="compare-modal" onclick="closeCompareModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCompareModal(event)">×</button>
+            <h3>مقارنة المنتجات</h3>
+            <div id="compare-table-wrap"></div>
+        </div>
+    </div>
+
+    <!-- نافذة المفضلة -->
+    <div class="modal" id="fav-modal" onclick="closeFavModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeFavModal(event)">×</button>
+            <h3>المفضلة ⭐</h3>
+            <div id="fav-list"></div>
+        </div>
+    </div>
+
+    <button class="fav-btn" onclick="openFavModal()" title="المفضلة">⭐ <span id="fav-count">0</span></button>
+
+    <script src="app.js"></script>
+</body>
+</html>
